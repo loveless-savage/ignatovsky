@@ -1,15 +1,14 @@
-%% this script takes a cross section of the beam & compares models
+%% this script takes a cross section of the beam & renders several models on top of one another with lineouts
 classdef FieldCrossRender
-% FieldCrossRender TODO: help text
 properties
 	fig % figure itself
 	drawLineout = true; % whether to include 2D lower row
-	drawAll = true; % only draw the primary phase plot when false
+	drawAll = true; % if false, only draw the first phase-plot row
 	isB = false; % change label formatting when rendering E and B
 	drawMirror = false; % are we adding mirror decorations to the top plot?
-	drawHeader = true;
-	drawLegend = false;
-	relativePhase = false; % whether to compensate for phase changes in x
+	drawHeader = true; % phase color bar
+	drawLegend = true; % lineout legend in upper right
+	relativePhase = false; % whether to compensate for rapid phase changes in x (always use when zoffset != 0)
 	lineangx = 0; % angles of lineout cross sections
 	lineangy = pi/4;
 	lineangz = 0;
@@ -301,7 +300,11 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 		titleStr = 'e^{i\psi_x}';
 	end
 	if F.drawMirror==1
-		titleStr = "$\mathbf{\hat{p}}^{(E)}_y(x',\,y')$";
+		titleStr = "$\mathbf{\hat{p}}^{(E)}_y";
+		if rowNum>1
+			titleStr = join([titleStr "\,E_{env}"]);
+		end
+		titleStr = join([titleStr "(x',\,y')$"]);
 	elseif F.isB && rowNum==2
 		titleStr = sprintf("$c B_y / B_0 %s$", titleStr);
 	else
@@ -333,7 +336,11 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 		titleStr = 'e^{i\psi_x}';
 	end
 	if F.drawMirror==1
-		titleStr = "$\mathbf{\hat{p}}^{(E)}_z(x',\,y')$";
+		titleStr = "$\mathbf{\hat{p}}^{(E)}_z";
+		if rowNum>1
+			titleStr = join([titleStr "\,E_{env}"]);
+		end
+		titleStr = join([titleStr "(x',\,y')$"]);
 	elseif F.isB && rowNum==2
 		titleStr = sprintf("$c B_z / ( %.3f B_0 %s )$", Ez0, titleStr);
 	else

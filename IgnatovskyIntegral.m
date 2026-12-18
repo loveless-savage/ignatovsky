@@ -1,12 +1,10 @@
 %% circular gaussian pulse, integrating off a full parabolic mirror.
-function [Ex,Ey,Ez,Bx,By,Bz]=IgnatovskyIntegral(x,y,z,oap,oaphi)
-global k f;
+function [Ex,Ey,Ez]=IgnatovskyIntegral(x,y,z,oap,oaphi)
+global k f igN;
 
 %% mirror + beam setup
-% integration resolution
-N = 491;
 % set up coordinate grid against mirror surface, as well as laser envelope and integration differential
-[xi,yi,Env,dA] = mirror(N,oap,oaphi);
+[xi,yi,Env,dA] = mirror(igN,oap,oaphi);
 % beam width changes with varying oap, so compensate by adjusting dA
 % radius of parabola
 rho2 = xi.^2 + yi.^2;
@@ -23,9 +21,6 @@ kz = 2./znorm-1;
 Ex = 0*x;
 Ey = Ex;
 Ez = Ex;
-Bx = Ex;
-By = Ex;
-Bz = Ex;
 % mask matrix to reduce integration steps
 mask = (Env>1e-4);
 kx(~mask)=0; pex(~mask)=0; pbx(~mask)=0;

@@ -42,6 +42,7 @@ if isfield(options,'n')
 	nstart = options.n;
 end
 
+
 if isfield(options,'paramVals')
 	paramVals = options.paramVals;
 else
@@ -78,7 +79,6 @@ if isfield(options,'live') && options.live
 else
 	mkdir("figures/"+options.movieName)
 	for n = nstart:length(paramVals)
-		fprintf("render n=%d\n",n);
 		if isfield(options,'lineangx')
 			F.lineangx = options.lineangx(n);
 		end
@@ -92,6 +92,7 @@ else
 		F.Render(varlengthslice(x,n),varlengthslice(y,n),...
 			repeatingParams{:},paramVals(:,n));
 		saveas(F.fig,"figures/"+options.movieName+"/"+num2str(n,"%03d")+".tif");
+		fprintf("render n=%d\n",n);
 	end
 end
 

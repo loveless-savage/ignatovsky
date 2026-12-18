@@ -1,0 +1,11 @@
+#!/bin/bash
+# write frames to a video
+# usage: to render frames from directory figures/[figname],
+# 1. ensure there exists the file figures/[figname]/order.txt
+# 2. run
+# 		./writevideo [figname]
+# the result is found in figures/[figname]/out.mp4
+ffmpeg -f concat -i $1/order.txt -c:v libx264 -vf "scale=800:-1" $1/out.mp4
+
+# to render a still frame with the same dimensions, I used
+# ffmpeg -i [figname]/[n].tif -vf "scale=800:-1" [n].png

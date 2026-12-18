@@ -4,11 +4,11 @@
 
 for n=1:length(zrange)
 	%zoffset=deg2rad(zrange(n));
-	%[x,y,z,xo,yo,zo] = camera(N,zoffset,-oap,oaphi);
-	%[Exo,Eyo,Ezo] = IgnatovskyIntegral(xo,yo,zo,oap,oaphi);
-	%[Ex,Ey,Ez] = rot(Exo,Eyo,Ezo,oap,oaphi);
+	%[x,y,z,xrot,yrot,zrot] = camera(N,zoffset,-oap,oaphi);
+	%[Exrot,Eyrot,Ezrot] = IgnatovskyIntegral(xrot,yrot,zrot,oap,oaphi);
+	%[Ex,Ey,Ez] = rot(Exrot,Eyrot,Ezrot,oap,oaphi);
 	zvals(n) = Ez(33,41,n)*max(Ex(:,:,1),[],"all")/max(abs(Ex(:,:,n)),[],'all');
-	[~,~,Ezp(:,:,n)]=MSM(x(:,:,n),y(:,:,n),z(:,:,n),oap,oaphi);
+	[~,~,Ezp(:,:,n)]=OAP(x(:,:,n),y(:,:,n),z(:,:,n),oap,oaphi);
 	zvalsp(n)= Ezp(33,41,n)*max(Exp(:,:,1),[],"all")/max(abs(Exp(:,:,n)),[],'all');
 	n
 end

@@ -1,3 +1,4 @@
+%% show how the polarization vector changes on different parts of the mirror
 oaprange   = cat(2,     0:89,   repelem(90,1,90), 90:-1:11,   repelem(10,1,90));
 oaphirange = cat(2,  zeros(1,90),    0:89,    repelem(90,1,80),   90:-1:1);
 
@@ -21,6 +22,8 @@ for n=1:length(oaprange)
 	[pox(:,:,n),poy(:,:,n),poz(:,:,n)] = rot(pmx(:,:,n),pmy(:,:,n),pmz(:,:,n),oap,oaphi);
 	n
 end
+save('data/pvec_tour.mat');
+
 params={'figX',0,'figY',3.9,'drawLineout',false,'mirrorRimfscale',1.5,'figWidth',14,'invisible',true,...
 	'paramText',"$\\theta=%d^\\circ,\\,\\phi=%d^\\circ$"};
 	%'paramText',"$\\theta=%d^\\circ,\\,\\phi=%d^\\circ$");
