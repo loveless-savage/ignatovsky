@@ -159,7 +159,7 @@ function F = Render(F, x, y, Ex, Ey, Ez, rowLabel, paramVal)
 	% normalize each field
 	for k=1:length(Ex)
 		% if plotting the B field, we want to normalize relative to B_y
-		if F.isB && k==2
+		if F.isB %&& k==2
 			Eref = Ey{k};
 		else
 			Eref = Ex{k};
@@ -228,7 +228,7 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 	end
 
 	% if plotting the B field, we want to normalize relative to B_y
-	if F.isB && rowNum==2
+	if F.isB %&& rowNum==2
 		Eref = Ey;
 	else
 		Eref = Ex;
@@ -260,19 +260,22 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 	end
 	% formatted title
 	titleStr = '';
-	if F.relativePhase==1
-		titleStr = 'e^{i\psi_x}';
-	end
 	if F.drawMirror==1
 		titleStr = "$\mathbf{\hat{p}}^{(E)}_x";
 		if rowNum>1
 			titleStr = join([titleStr "\,E_{env}"]);
 		end
 		titleStr = join([titleStr "(x',\,y')$"]);
-	elseif F.isB && rowNum==2
-		titleStr = sprintf("$c B_x / ( %.3f B_0 %s )$", Ex0, titleStr);
+	elseif F.isB %&& rowNum==2
+		if F.relativePhase==1
+			titleStr = sprintf("$c B_x / ( %.3f |E_A| e^{i\\delta} )$", Ex0);
+		else
+			titleStr = sprintf("$c B_x / ( %.3f |E_A| )$", Ex0);
+		end
+	elseif F.relativePhase==1
+		titleStr = '$E_x / (|E_A| e^{i\delta})$';
 	else
-		titleStr = sprintf("$E_x / E_0 %s$", titleStr);
+		titleStr = "$E_x / |E_A|$";
 	end
 	title(titleStr,'Interpreter','latex')
 	% lineout section line
@@ -296,19 +299,22 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 	end
 	% formatted title
 	titleStr = '';
-	if F.relativePhase==1
-		titleStr = 'e^{i\psi_x}';
-	end
 	if F.drawMirror==1
 		titleStr = "$\mathbf{\hat{p}}^{(E)}_y";
 		if rowNum>1
 			titleStr = join([titleStr "\,E_{env}"]);
 		end
 		titleStr = join([titleStr "(x',\,y')$"]);
-	elseif F.isB && rowNum==2
-		titleStr = sprintf("$c B_y / B_0 %s$", titleStr);
+	elseif F.isB %&& rowNum==2
+		if F.relativePhase==1
+			titleStr = "$c B_y / (|E_A| e^{i\delta})$";
+		else
+			titleStr = "$c B_y / |E_A|$";
+		end
+	elseif F.relativePhase==1
+		titleStr = sprintf("$E_y / ( %.3f |E_A| e^{i\\delta})$",Ey0);
 	else
-		titleStr = sprintf("$E_y / ( %.3f E_0 %s )$", Ey0, titleStr);
+		titleStr = sprintf("$E_y / ( %.3f |E_A| )$", Ey0);
 	end
 	title(titleStr,'Interpreter','latex')
 	% cross-section line (diagonal on this one)
@@ -341,10 +347,16 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 			titleStr = join([titleStr "\,E_{env}"]);
 		end
 		titleStr = join([titleStr "(x',\,y')$"]);
-	elseif F.isB && rowNum==2
-		titleStr = sprintf("$c B_z / ( %.3f B_0 %s )$", Ez0, titleStr);
+	elseif F.isB %&& rowNum==2
+		if F.relativePhase==1
+			titleStr = sprintf("$c B_z / ( %.3f |E_A| e^{i\\delta})$", Ez0);
+		else
+			titleStr = sprintf("$c B_z / ( %.3f |E_A| )$", Ez0);
+		end
+	elseif F.relativePhase==1
+		titleStr = sprintf("$E_z / ( %.3f |E_A| e^{i\\delta})$", Ez0);
 	else
-		titleStr = sprintf("$E_z / ( %.3f E_0 %s )$", Ez0, titleStr);
+		titleStr = sprintf("$E_z / ( %.3f |E_A| )$", Ez0);
 	end
 	title(titleStr,'Interpreter','latex')
 	% cross-section line
@@ -407,7 +419,7 @@ function F = lineout(F,x,y,Ex,Ey,Ez,label)
 	F.ax{end}.TickLength = [0.03 0.025];
 	axis square;
 	% formatted title
-	title('$\left| E_x \right| / E_0$', 'Interpreter','latex');
+	title('$\left| E_x \right| / |E_A|$', 'Interpreter','latex'); % tilde
 	% include a legend box in the upper-right corner of the figure
 	if F.drawLegend==1
 		la=legend('Position',[0.75 F.figHeight(6) .11 .05],...
@@ -435,7 +447,7 @@ function F = lineout(F,x,y,Ex,Ey,Ez,label)
 	F.ay{end}.TickLength = [0.03 0.025];
 	axis square;
 	% formatted title
-	title(['$\left| E_y \right| / E_0$'], 'Interpreter','latex')
+	title(['$\left| E_y \right| / |E_A|$'], 'Interpreter','latex')
 
 	% right axes: z-cross section
 	F.az{end+1}=axes('position',[.68 F.figHeight(4) .25 F.figHeight(5)]);
@@ -452,12 +464,12 @@ function F = lineout(F,x,y,Ex,Ey,Ez,label)
 	xlim([xmin xmax]);
 	ylim([0 1.05*zmaxval]);
 	F.az{end}.XTick = [xmin 0 xmax] * 0.8;
-	F.az{end}.XTickLabel = {sprintf('%3.1f',xmin*0.8) '0' sprintf('%3.1f',xmax*0.8)};
+	F.az{end}.XTickLabel = {sprintf('%3.1f',xmin*0.8) '0' sprintf('%3.1f',xmax*0.8)}; % TODO: nice?
 	F.az{end}.YTick = [0 0.01 0.1];
 	F.az{end}.TickLength = [0.03 0.025];
 	axis square;
 	% formatted title
-	title(['$\left| E_z \right| / E_0$'], 'Interpreter','latex')
+	title(['$\left| E_z \right| / |E_A|$'], 'Interpreter','latex')
 end
 
 function F = colorbar(F)
