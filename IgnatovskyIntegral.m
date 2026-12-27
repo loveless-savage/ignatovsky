@@ -1,15 +1,12 @@
 %% circular gaussian pulse, integrating off a full parabolic mirror.
-function [Ex,Ey,Ez]=IgnatovskyIntegral(x,y,z,oap,oaphi)
+function [Ex,Ey,Ez,Bx,By,Bz]=IgnatovskyIntegral(x,y,z,oap,oaphi)
 global k f igN;
 
 %% mirror + beam setup
 % set up coordinate grid against mirror surface, as well as laser envelope and integration differential
 [xi,yi,Env,dA] = mirror(igN,oap,oaphi);
-% beam width changes with varying oap, so compensate by adjusting dA
-% radius of parabola
-rho2 = xi.^2 + yi.^2;
 % normalization constant for mirror-related unit vectors
-znorm = 1 + rho2/4/f^2;
+znorm = 1 + (xi.^2 + yi.^2)/4/f^2;
 % propagation direction off of all points on the mirror
 kx = -xi/f./znorm;
 ky = -yi/f./znorm;
@@ -21,6 +18,9 @@ kz = 2./znorm-1;
 Ex = 0*x;
 Ey = Ex;
 Ez = Ex;
+Bx = Ex;
+By = Ex;
+Bz = Ex;
 % mask matrix to reduce integration steps
 mask = (Env>1e-4);
 kx(~mask)=0; pex(~mask)=0; pbx(~mask)=0;
@@ -39,5 +39,10 @@ for m=1:numel(x)
     Ex(m) = dA*sum(E_intg.*pex(mask),"all");
     Ey(m) = dA*sum(E_intg.*pey(mask),"all");
     Ez(m) = dA*sum(E_intg.*pez(mask),"all");
+	if nargout>3
+		Bx(m) = dA*sum(E_intg.*pbx(mask),"all");
+		By(m) = dA*sum(E_intg.*pby(mask),"all");
+		Bz(m) = dA*sum(E_intg.*pbz(mask),"all");
+	end
 end
 
