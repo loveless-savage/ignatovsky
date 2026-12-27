@@ -46,7 +46,7 @@ end
 if isfield(options,'paramVals')
 	paramVals = options.paramVals;
 else
-	paramVals = zeros(1,size(Ex,3));
+	paramVals = zeros(1,size(Exr,3));
 end
 % extract first entry from each repeating argument list
 inParams = vertcat(Exr,Eyr,Ezr,rowLabel);
