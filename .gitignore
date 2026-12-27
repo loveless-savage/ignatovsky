@@ -1,0 +1,7 @@
+*.png
+*.pdf
+*.tif
+data/*
+figures/*
+!figures/writevideo
+!figures/fig*/order.txt
