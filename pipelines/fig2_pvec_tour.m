@@ -24,6 +24,7 @@ for n=1:length(oaprange)
 end
 save('data/pvec_tour.mat');
 
+% when mirrorRimfscale is provided as an argument, FieldCrossRender switches to mirror drawing mode
 params={'figX',0,'figY',3.9,'drawLineout',false,'mirrorRimfscale',1.5,'figWidth',14,'invisible',true,...
 	'paramText',"$\\theta=%d^\\circ,\\,\\phi=%d^\\circ$"};
 FieldCrossMovie(xi,yi,pex,pey,pez,'Full mirror',pmx,pmy,pmz,'Mirror frame',pox,poy,poz,'Beam frame',...
