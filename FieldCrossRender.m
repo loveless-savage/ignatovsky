@@ -30,6 +30,7 @@ properties (SetAccess = private)
 	sf = 1 % scaling factor, comparing to width 10"
 	paramText = "$z = %3.2f \\lambda$"; % left corner text
 	paramVal = 0; % value to substitute into paramText
+	tickScale = 2/3;
 	mirrorRimfscale = 1.35; % how far outside theta=90 are we showing on a mirror surface?
 end
 
@@ -368,13 +369,13 @@ function F = drawRow(F, rowNum, x, y, Ex, Ey, Ez, label)
 	%ylabel('$r / \lambda$','Interpreter','latex');
 	set(F.az{rowNum},'YAxisLocation','right','TickLabelInterpreter','latex');
 	F.az{rowNum}.XTick = [];
-	F.az{rowNum}.YTick = [ymin 0 ymax] * 0.8;
+	F.az{rowNum}.YTick = [ymin 0 ymax] * F.tickScale;
 	sideLabelText = '$\ \rho / \lambda$';
 	if F.drawMirror==1
 		sideLabelText = '$\ r / f$';
 	end
 	F.az{rowNum}.YTickLabel = ...
-		{sprintf('%3.1f',ymin*0.8) sideLabelText sprintf('%3.1f',ymax*0.8)};
+		{sprintf('%3.1f',ymin*F.tickScale) sideLabelText sprintf('%3.1f',ymax*F.tickScale)};
 	hold off
 
 	% side label
@@ -413,8 +414,8 @@ function F = lineout(F,x,y,Ex,Ey,Ez,label)
 	xlabel('$\rho / \lambda$','Interpreter','latex');
 	xlim([xmin xmax]);
 	ylim(1.05*ylim);
-	F.ax{end}.XTick = [xmin 0 xmax] * 0.8;
-	F.ax{end}.XTickLabel = {sprintf('%3.1f',xmin*0.8) '0' sprintf('%3.1f',xmax*0.8)};
+	F.ax{end}.XTick = [xmin 0 xmax] * F.tickScale;
+	F.ax{end}.XTickLabel = {sprintf('%3.1f',xmin*F.tickScale) '0' sprintf('%3.1f',xmax*F.tickScale)};
 	F.ax{end}.YTick = [0 1];
 	F.ax{end}.TickLength = [0.03 0.025];
 	axis square;
@@ -441,8 +442,8 @@ function F = lineout(F,x,y,Ex,Ey,Ez,label)
 	xlabel('$\rho / \lambda$','Interpreter','latex');
 	xlim([xmin xmax]);
 	ylim([0 1.05*ymaxval]);
-	F.ay{end}.XTick = [xmin 0 xmax] * 0.8;
-	F.ay{end}.XTickLabel = {sprintf('%3.1f',xmin*0.8) '0' sprintf('%3.1f',xmax*0.8)};
+	F.ay{end}.XTick = [xmin 0 xmax] * F.tickScale;
+	F.ay{end}.XTickLabel = {sprintf('%3.1f',xmin*F.tickScale) '0' sprintf('%3.1f',xmax*F.tickScale)};
 	F.ay{end}.YTick = [0 0.01 0.1];
 	F.ay{end}.TickLength = [0.03 0.025];
 	axis square;
@@ -463,8 +464,8 @@ function F = lineout(F,x,y,Ex,Ey,Ez,label)
 	xlabel('$\rho / \lambda$','Interpreter','latex');
 	xlim([xmin xmax]);
 	ylim([0 1.05*zmaxval]);
-	F.az{end}.XTick = [xmin 0 xmax] * 0.8;
-	F.az{end}.XTickLabel = {sprintf('%3.1f',xmin*0.8) '0' sprintf('%3.1f',xmax*0.8)}; % TODO: nice?
+	F.az{end}.XTick = [xmin 0 xmax] * F.tickScale;
+	F.az{end}.XTickLabel = {sprintf('%3.1f',xmin*F.tickScale) '0' sprintf('%3.1f',xmax*F.tickScale)}; % TODO: nice?
 	F.az{end}.YTick = [0 0.01 0.1];
 	F.az{end}.TickLength = [0.03 0.025];
 	axis square;
