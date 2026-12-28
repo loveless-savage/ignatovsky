@@ -1,3 +1,4 @@
+%% render 3D satellite dish-style diagram of laser reflecting from mirror
 oaprange   = cat(2,     0:89,   repelem(90,1,90), 90:-1:11,   repelem(10,1,90));
 oaphirange = cat(2,  zeros(1,90),    0:89,    repelem(90,1,80),   90:-1:1);
 %oaprange   = [ 0  1  2  3  4  5  6  8 10 12 15 18 22 26 30 35 40 45 50 55 60 65 70 75 79 82 85 87 88 89 90 ...
